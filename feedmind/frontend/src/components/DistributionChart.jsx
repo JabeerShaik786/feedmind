@@ -15,14 +15,26 @@ export default function DistributionChart({ distribution }) {
         <h3>Sentiment Distribution</h3>
         <p>Current sentiment mix across all analyzed feedback.</p>
       </div>
+
       <div className="chart-wrap pie-wrap">
         <ResponsiveContainer width="100%" height={280}>
           <PieChart>
-            <Pie data={data} dataKey="value" nameKey="name" innerRadius={70} outerRadius={100} paddingAngle={4}>
+            <Pie
+              data={data}
+              dataKey="value"
+              nameKey="name"
+              innerRadius={70}
+              outerRadius={100}
+              paddingAngle={4}
+            >
               {data.map((entry, index) => (
-                <Cell key={entry.name} fill={colors[index]} />
+                <Cell
+                  key={entry.name}
+                  fill={colors[index]}
+                />
               ))}
             </Pie>
+
             <Tooltip
               contentStyle={{
                 background: 'rgba(8, 15, 28, 0.92)',
@@ -30,8 +42,17 @@ export default function DistributionChart({ distribution }) {
                 borderRadius: '14px',
                 color: '#e5eefb',
                 boxShadow: '0 18px 60px rgba(0,0,0,0.45)',
+                backdropFilter: 'blur(12px)',
+                padding: '10px 14px'
               }}
-              labelStyle={{ color: '#94a3b8' }}
+              itemStyle={{
+                color: '#ffffff',
+                fontWeight: 500
+              }}
+              labelStyle={{
+                color: '#94a3b8',
+                fontWeight: 600
+              }}
             />
           </PieChart>
         </ResponsiveContainer>

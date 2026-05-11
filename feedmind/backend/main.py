@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.api.routes import router
+from backend.auth.routes import router as auth_router
 from backend.config import settings
 from backend.database.redis_client import close_redis_client, get_redis_client
 from backend.database.session import dispose_engine, init_db
@@ -31,6 +32,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(router)
+app.include_router(auth_router)
 
 
 @app.on_event("startup")
